@@ -19,7 +19,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
-import com.abdownloadmanager.android.pages.home.sections.Categories
 import com.abdownloadmanager.android.pages.home.sections.queues.QueuesSection
 import com.abdownloadmanager.resources.Res
 import com.abdownloadmanager.shared.ui.widget.ActionButton
@@ -60,7 +59,6 @@ fun RenderStatusFilterMenu(
                     .weight(1f, false)
                     .verticalScroll(rememberScrollState())
             ) {
-                Categories(component, Modifier)
                 Spacer(
                     Modifier
                         .padding(4.dp)

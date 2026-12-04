@@ -111,45 +111,6 @@ fun ResponsiveDialogScope.AddSingleDownloadPage(
                     AnimatedVisibility(showMoreInputs) {
                         Column {
                             Space()
-                            val useCategory by component.useCategory.collectAsState()
-                            Column {
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    modifier = Modifier
-                                        .clickable {
-                                            component.setUseCategory(!useCategory)
-                                        }
-                                        .padding(vertical = 4.dp)
-                                ) {
-                                    CheckBox(
-                                        size = 16.dp,
-                                        value = useCategory,
-                                        onValueChange = { component.setUseCategory(it) }
-                                    )
-                                    Spacer(Modifier.width(8.dp))
-                                    Text(myStringResource(Res.string.use_category))
-                                }
-                                Space()
-                                Row {
-                                    CategorySelect(
-                                        modifier = Modifier.weight(1f),
-                                        enabled = useCategory,
-                                        categories = component.categories.collectAsState().value,
-                                        selectedCategory = component.selectedCategory.collectAsState().value,
-                                        onCategorySelected = {
-                                            component.setSelectedCategory(it)
-                                        },
-                                    )
-                                    Spacer(Modifier.width(8.dp))
-                                    CategoryAddButton(
-                                        enabled = useCategory,
-                                        modifier = Modifier,
-                                        onClick = {
-                                            component.addNewCategory()
-                                        },
-                                    )
-                                }
-                            }
                             Spacer(Modifier.size(8.dp))
                             val folderChangeResult = component.isFolderChangedResult.collectAsState().value
                             LocationTextField(
@@ -487,45 +448,29 @@ private fun MainActionButtons(component: AndroidAddSingleDownloadComponent) {
                 )
                 Space()
             }
-            val isWebPage by component.isWebPage.collectAsState()
-            if (isWebPage) {
-                Row {
-                    ActionButton(
-                        text = myStringResource(Res.string.open_in_browser),
-                        modifier = Modifier.fillMaxWidth(),
-                        enabled = canAddToDownloads,
-                        onClick = {
-                            component.onRequestOpenLinkInBrowser()
-                        },
-                    )
-                }
-            } else {
-                Row {
-                    val buttonModifier = Modifier.weight(1f)
-                    ActionButton(
-                        text = myStringResource(Res.string.add),
-                        modifier = buttonModifier,
-                        enabled = canAddToDownloads,
-                        onClick = {
-                            component.selectQueueComponent.openAddToQueueDialog()
-                        },
-                        onLongClick = {
-                            component.selectQueueComponent.fastConfirm()
-                        }
-                    )
-                    Spacer(Modifier.width(8.dp))
-                    PrimaryMainActionButton(
-                        text = myStringResource(Res.string.download),
-                        modifier = buttonModifier,
-                        enabled = canAddToDownloads,
-                        onClick = {
-                            component.onRequestDownload()
-                        },
-                    )
-                }
-
+            Row {
+                val buttonModifier = Modifier.weight(1f)
+                ActionButton(
+                    text = myStringResource(Res.string.add),
+                    modifier = buttonModifier,
+                    enabled = canAddToDownloads,
+                    onClick = {
+                        component.selectQueueComponent.openAddToQueueDialog()
+                    },
+                    onLongClick = {
+                        component.selectQueueComponent.fastConfirm()
+                    }
+                )
+                Spacer(Modifier.width(8.dp))
+                PrimaryMainActionButton(
+                    text = myStringResource(Res.string.download),
+                    modifier = buttonModifier,
+                    enabled = canAddToDownloads,
+                    onClick = {
+                        component.onRequestDownload()
+                    },
+                )
             }
-
         }
     }
 }

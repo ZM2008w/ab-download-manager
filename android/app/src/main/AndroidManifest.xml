@@ -15,7 +15,6 @@
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"/>
     <uses-permission android:name="android.permission.WAKE_LOCK"/>
-    <uses-permission android:name="android.permission.CAMERA"/>
     <uses-feature android:name="android.hardware.camera" android:required="false"/>
 
     <application
@@ -52,20 +51,11 @@
         />
         <activity
                 android:name=".pages.browser.BrowserActivity"
-                android:label="@string/app_browser"
-                android:exported="true"
+                android:exported="false"
                 android:theme="@style/Theme.ABDownloadManager"
                 android:windowSoftInputMode="adjustResize"
                 android:configChanges="orientation"
-        >
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW"/>
-                <category android:name="android.intent.category.DEFAULT"/>
-                <category android:name="android.intent.category.BROWSABLE"/>
-                <data android:scheme="http"/>
-                <data android:scheme="https"/>
-            </intent-filter>
-        </activity>
+        />
         <activity-alias
                 android:name="com.abdownloadmanager.browser.BrowserIconInLauncher"
                 android:enabled="false"
@@ -82,17 +72,23 @@
                 android:name=".pages.add.AddDownloadActivity"
                 android:exported="true"
                 android:theme="@style/Theme.ABDownloadManager.Transparent"
-        />
+        >
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="http"/>
+                <data android:scheme="https"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="text/plain"/>
+            </intent-filter>
+        </activity>
 
         <activity
                 android:name=".pages.add.single.AddSingleDownloadActivity"
-                android:exported="false"
-                android:theme="@style/Theme.ABDownloadManager.Transparent"
-                android:windowSoftInputMode="adjustResize"
-        />
-
-        <activity
-                android:name=".pages.qrcode.ScannerActivity"
                 android:exported="false"
                 android:theme="@style/Theme.ABDownloadManager.Transparent"
                 android:windowSoftInputMode="adjustResize"

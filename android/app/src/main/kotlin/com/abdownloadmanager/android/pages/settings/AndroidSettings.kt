@@ -26,20 +26,45 @@ object AndroidSettings {
         )
     }
 
-    fun ignoreBatteryOptimizations(): PermissionConfigurable {
-        val permission = ABDMPermissions.BatteryOptimizationPermission
-        return PermissionConfigurable(
-            title = permission.title,
-            description = permission.description,
-            backedBy = MutableStateFlow(permission),
-        )
-    }
-    fun cameraPermission(): PermissionConfigurable {
-        val permission = ABDMPermissions.cameraPermission
-        return PermissionConfigurable(
-            title = permission.title,
-            description = permission.description,
-            backedBy = MutableStateFlow(permission),
+    fun helpGroup(
+        aboutPageManager: com.abdownloadmanager.shared.pagemanager.AboutPageManager,
+        openSourceLibrariesPageManager: com.abdownloadmanager.shared.pagemanager.OpenSourceLibrariesPageManager,
+        translatorsPageManager: com.abdownloadmanager.shared.pagemanager.TranslatorsPageManager,
+    ): List<com.abdownloadmanager.shared.ui.configurable.Configurable<*>> {
+        return listOf(
+            NavigatableConfigurable(
+                title = Res.string.about.asStringSource(),
+                description = EmptyStringSource,
+                onRequestNavigate = { aboutPageManager.openAboutPage() }
+            ),
+            NavigatableConfigurable(
+                title = Res.string.view_the_open_source_licenses.asStringSource(),
+                description = EmptyStringSource,
+                onRequestNavigate = { openSourceLibrariesPageManager.openOpenSourceLibrariesPage() }
+            ),
+            NavigatableConfigurable(
+                title = Res.string.meet_the_translators.asStringSource(),
+                description = EmptyStringSource,
+                onRequestNavigate = { translatorsPageManager.openTranslatorsPage() }
+            ),
+            NavigatableConfigurable(
+                title = Res.string.project_website.asStringSource(),
+                description = EmptyStringSource,
+                onRequestNavigate = {
+                    com.abdownloadmanager.shared.util.URLOpener.openUrl(
+                        com.abdownloadmanager.shared.util.SharedConstants.projectWebsite
+                    )
+                }
+            ),
+            NavigatableConfigurable(
+                title = Res.string.donate.asStringSource(),
+                description = EmptyStringSource,
+                onRequestNavigate = {
+                    com.abdownloadmanager.shared.util.URLOpener.openUrl(
+                        com.abdownloadmanager.shared.util.SharedConstants.donateLink
+                    )
+                }
+            ),
         )
     }
 

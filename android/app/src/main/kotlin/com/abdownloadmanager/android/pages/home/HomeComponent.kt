@@ -10,7 +10,6 @@ import com.abdownloadmanager.android.storage.HomePageStorage
 import com.abdownloadmanager.android.util.AppInfo
 import com.abdownloadmanager.android.util.pagemanager.IBrowserPageManager
 import com.abdownloadmanager.resources.Res
-import com.abdownloadmanager.shared.action.createCheckForUpdateAction
 import com.abdownloadmanager.shared.action.createDownloadFromClipboardAction
 import com.abdownloadmanager.shared.action.createDummyExceptionAction
 import com.abdownloadmanager.shared.action.createDummyMessageAction
@@ -25,7 +24,6 @@ import com.abdownloadmanager.shared.action.createStartQueueGroupAction
 import com.abdownloadmanager.shared.action.createStopAllAction
 import com.abdownloadmanager.shared.action.createStopQueueGroupAction
 import com.abdownloadmanager.shared.action.donate
-import com.abdownloadmanager.shared.action.supportActionGroup
 import com.abdownloadmanager.shared.downloaderinui.DownloaderInUiRegistry
 import com.abdownloadmanager.shared.pagemanager.AboutPageManager
 import com.abdownloadmanager.shared.pagemanager.AddDownloadDialogManager
@@ -45,7 +43,6 @@ import com.abdownloadmanager.shared.pages.adddownload.AddDownloadCredentialsInUi
 import com.abdownloadmanager.shared.pages.home.BaseHomeComponent
 import com.abdownloadmanager.shared.pages.home.category.DefinedStatusCategories
 import com.abdownloadmanager.shared.pages.home.category.DownloadStatusCategoryFilter
-import com.abdownloadmanager.shared.pages.updater.UpdateComponent
 import com.abdownloadmanager.shared.ui.widget.sort.Sort
 import com.abdownloadmanager.shared.ui.widget.sort.sorted
 import com.abdownloadmanager.shared.util.DownloadItemOpener
@@ -106,7 +103,6 @@ class HomeComponent(
     defaultCategories: DefaultCategories,
     fileIconProvider: FileIconProvider,
     downloaderInUiRegistry: DownloaderInUiRegistry,
-    private val updateComponent: UpdateComponent,
     private val homePageStorage: HomePageStorage,
 ) : BaseHomeComponent(
     componentContext,
@@ -361,32 +357,6 @@ class HomeComponent(
         }
         separator()
         +createOpenSettingsAction(settingsPageManager = settingsPageManager)
-        separator()
-        subMenu(
-            Res.string.help.asStringSource(),
-            MyIcons.question,
-        ) {
-            +supportActionGroup
-            separator()
-            +createOpenOpenSourceThirdPartyLibrariesPage(openSourceLibrariesPageManager = openSourceLibrariesPageManager)
-            +createOpenTranslatorsPageAction(opeTranslatorsPageManager = translatorsPageManager)
-            +donate
-            separator()
-            +createCheckForUpdateAction(updateComponent)
-            +createOpenAboutPage(aboutPageManager)
-        }
-    }
-
-    fun onQRCodeScanned(scannedContent: String) {
-        val items = DefaultDownloadCredentialsExtractor
-            .extract(scannedContent)
-        if (items.isNotEmpty()) {
-            addDownloadDialogManager.openAddDownloadDialog(
-                items.map {
-                    AddDownloadCredentialsInUiProps(it)
-                }
-            )
-        }
     }
 
     val addMenu = buildMenu {
@@ -506,7 +476,6 @@ class HomeComponent(
         data class ShareFiles(
             val files: List<File>,
         ) : Effects
-        data object ScanQRCode : Effects
     }
 }
 

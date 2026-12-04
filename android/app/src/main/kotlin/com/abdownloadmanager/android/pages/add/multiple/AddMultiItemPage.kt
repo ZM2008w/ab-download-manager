@@ -225,16 +225,12 @@ private fun SaveSettings(
     modifier: Modifier,
     component: AndroidAddMultiDownloadComponent,
 ) {
-    val selectedCategory by component.selectedCategory.collectAsState()
-
     val folder by component.folder.collectAsState()
 
     Column(modifier) {
         Text("${myStringResource(Res.string.save_to)}:")
         Spacer(Modifier.height(8.dp))
         Column(Modifier.fillMaxWidth()) {
-            CategorySaveOption(selectedCategory, component)
-            Spacer(Modifier.height(8.dp))
             LocationSaveOption(component, folder)
             Spacer(Modifier)
         }

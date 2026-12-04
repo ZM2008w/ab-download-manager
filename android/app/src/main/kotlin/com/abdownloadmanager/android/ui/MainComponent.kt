@@ -29,7 +29,6 @@ import com.abdownloadmanager.shared.pages.adddownload.AddDownloadConfig
 import com.abdownloadmanager.shared.pages.adddownload.AddDownloadCredentialsInUiProps
 import com.abdownloadmanager.shared.pages.adddownload.ImportOptions
 import com.abdownloadmanager.shared.pages.category.CategoryComponent
-import com.abdownloadmanager.shared.pages.updater.UpdateComponent
 import com.abdownloadmanager.shared.repository.BaseAppRepository
 import com.abdownloadmanager.shared.ui.theme.ThemeManager
 import com.abdownloadmanager.shared.ui.widget.MessageDialogType
@@ -276,12 +275,6 @@ class MainComponent(
         serializer = null,
     ).subscribeAsStateFlow()
 
-    val updaterComponent = UpdateComponent(
-        childContext("updater"),
-        this,
-        updateManager,
-    )
-
     val stackNavigation = StackNavigation<ScreenConfig>()
     val stack = childStack(
         stackNavigation,
@@ -327,7 +320,6 @@ class MainComponent(
                             settingsPageManager = this,
                             perHostSettingsPageManager = this,
                             downloaderInUiRegistry = downloaderInUiRegistry,
-                            updateComponent = updaterComponent,
                             homePageStorage = homePageStorage,
                             browserPageManager = this,
                         )
@@ -340,6 +332,9 @@ class MainComponent(
                             ctx = ctx,
                             perHostSettingsPageManager = this,
                             permissionsPageManager = this,
+                            aboutPageManager = this,
+                            openSourceLibrariesPageManager = this,
+                            translatorsPageManager = this,
                         )
                     )
                 }

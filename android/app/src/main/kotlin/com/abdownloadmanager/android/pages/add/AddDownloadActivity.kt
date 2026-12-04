@@ -74,7 +74,10 @@ class AddDownloadActivity : ABDMActivity() {
 
             else -> {
                 // action view etc...
-                intent.data?.toString().orEmpty()
+                // 兼容部分浏览器把链接放在 EXTRA_TEXT 而不是 data 里
+                intent.data?.toString().orEmpty().ifEmpty {
+                    intent.getStringExtra(Intent.EXTRA_TEXT).orEmpty()
+                }
             }
         }
         return DefaultDownloadCredentialsExtractor

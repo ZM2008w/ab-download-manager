@@ -78,13 +78,11 @@ class AndroidDownloadActions(
         +reDownloadAction
         separator()
         +moveToQueueItems
-        +moveToCategoryAction
         separator()
         subMenu(Res.string.copy.asStringSource(), MyIcons.copy) {
             +copyDownloadLinkAction
             +copyDownloadCredentialsAsJsonAction
             +copyDownloadCredentialsAsCurlAction
-            +copyDownloadCredentialsAsQRAction
         }
         +editDownloadAction
         +fileChecksumAction

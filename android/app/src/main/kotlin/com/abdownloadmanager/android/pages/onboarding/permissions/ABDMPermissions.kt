@@ -75,33 +75,5 @@ object ABDMPermissions {
         }
     }
 
-    // these are not introduced in the main screen.
-    val BatteryOptimizationPermission = AppPermission(
-        title = Res.string.permissions_ignore_battery_optimization_title.asStringSource(),
-        description = Res.string.permissions_ignore_battery_optimization_reason.asStringSource(),
-        icon = MyIcons.settings,
-        isOptional = true,
-        permissions = listOf(),
-        permissionRequestFactory = CustomPermissionActivityLauncher(::requestIgnoreBatteryOptimizationPermission),
-        permissionChecker = object : PermissionRequestChecker {
-            override fun isGranted(
-                context: Context,
-                appPermission: AppPermission
-            ): Boolean {
-                return isBatteryOptimizationDisabled(context)
-            }
-        }
-    )
-
-    val cameraPermission = AppPermission(
-        title = Res.string.permissions_camera_title.asStringSource(),
-        description = Res.string.permissions_camera_reason.asStringSource(),
-        icon = MyIcons.qrCode,
-        isOptional = true,
-        permissions = listOf(
-            Manifest.permission.CAMERA
-        ),
-    )
-
 }
 

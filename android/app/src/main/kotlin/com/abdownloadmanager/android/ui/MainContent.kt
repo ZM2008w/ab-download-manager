@@ -28,7 +28,6 @@ import com.abdownloadmanager.android.pages.onboarding.initialsetup.InitialSetupP
 import com.abdownloadmanager.android.pages.onboarding.permissions.PermissionsPage
 import com.abdownloadmanager.android.pages.perhostsettings.PerHostSettingsPage
 import com.abdownloadmanager.android.pages.queue.QueueConfigSheet
-import com.abdownloadmanager.android.pages.updater.UpdaterSheet
 import com.abdownloadmanager.android.util.compose.rememberIsUiVisible
 import com.abdownloadmanager.shared.ui.widget.NotificationArea
 import com.abdownloadmanager.shared.ui.widget.useNotification
@@ -147,9 +146,6 @@ fun MainContent(
         EditDownloadSheet(
             component = mainComponent.editDownloadSlot.rememberChild(),
             onDismiss = mainComponent::closeEditDownloadDialog,
-        )
-        UpdaterSheet(
-            updaterComponent = mainComponent.updaterComponent,
         )
         val isUiVisible = rememberIsUiVisible()
         LaunchedEffect(isUiVisible) {

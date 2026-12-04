@@ -2,15 +2,24 @@ package com.abdownloadmanager.android.pages.settings
 
 import com.abdownloadmanager.android.storage.AppSettingsStorage
 import com.abdownloadmanager.android.util.pagemanager.PermissionsPageManager
+import com.abdownloadmanager.resources.Res
+import com.abdownloadmanager.shared.pagemanager.AboutPageManager
+import com.abdownloadmanager.shared.pagemanager.OpenSourceLibrariesPageManager
 import com.abdownloadmanager.shared.pagemanager.PerHostSettingsPageManager
+import com.abdownloadmanager.shared.pagemanager.TranslatorsPageManager
 import com.abdownloadmanager.shared.repository.BaseAppRepository
 import com.abdownloadmanager.shared.settings.BaseSettingsComponent
 import com.abdownloadmanager.shared.settings.CommonSettings
 import com.abdownloadmanager.shared.storage.impl.DNSStorage
 import com.abdownloadmanager.shared.ui.configurable.ConfigurableGroup
+import com.abdownloadmanager.shared.ui.configurable.item.NavigatableConfigurable
+import com.abdownloadmanager.shared.util.EmptyStringSource
+import com.abdownloadmanager.shared.util.SharedConstants
+import ir.amirab.util.URLOpener
 import com.abdownloadmanager.shared.ui.theme.ThemeManager
 import com.abdownloadmanager.shared.util.proxy.ProxyManager
 import com.arkivanov.decompose.ComponentContext
+import ir.amirab.util.compose.asStringSource
 import ir.amirab.util.compose.localizationmanager.LanguageManager
 import ir.amirab.util.flow.mapStateFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -23,6 +32,9 @@ class AndroidSettingsComponent(
     ctx: ComponentContext,
     perHostSettingsPageManager: PerHostSettingsPageManager,
     permissionsPageManager: PermissionsPageManager,
+    private val aboutPageManager: AboutPageManager,
+    private val openSourceLibrariesPageManager: OpenSourceLibrariesPageManager,
+    private val translatorsPageManager: TranslatorsPageManager,
 ) : BaseSettingsComponent(
     ctx
 ), KoinComponent {
@@ -110,7 +122,26 @@ class AndroidSettingsComponent(
             ConfigurableGroup(
                 nestedConfigurable = listOf(
                     AndroidSettings.permissionSettings(permissionsPageManager),
-                    AndroidSettings.cameraPermission(),
+                )
+            ),
+            ConfigurableGroup(
+                nestedConfigurable = listOf(
+                    helpRow(
+                        title = Res.string.about.asStringSource(),
+                        onClick = { aboutPageManager.openAboutPage() },
+                    ),
+                    helpRow(
+                        title = Res.string.view_the_open_source_licenses.asStringSource(),
+                        onClick = { openSourceLibrariesPageManager.openOpenSourceLibrariesPage() },
+                    ),
+                    helpRow(
+                        title = Res.string.meet_the_translators.asStringSource(),
+                        onClick = { translatorsPageManager.openTranslatorsPage() },
+                    ),
+                    helpRow(
+                        title = Res.string.donate.asStringSource(),
+                        onClick = { URLOpener.openUrl(SharedConstants.donateLink) },
+                    ),
                 )
             ),
 
@@ -125,4 +156,15 @@ class AndroidSettingsComponent(
         )
     )
 
+}
+
+private fun helpRow(
+    title: ir.amirab.util.compose.StringSource,
+    onClick: () -> Unit,
+): NavigatableConfigurable {
+    return NavigatableConfigurable(
+        title = title,
+        description = EmptyStringSource,
+        onRequestNavigate = onClick,
+    )
 }
