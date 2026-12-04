@@ -10,8 +10,16 @@ jobs:
           distribution: jetbrains
           java-version: "25"
       - run: chmod +x gradlew
-      - run: ./gradlew :android:app:assembleRelease --no-daemon --stacktrace
+      - run: |
+          set +e
+          ./gradlew :android:app:assembleRelease --no-daemon --stacktrace > build.log 2>&1
+          CODE=$?
+          echo "================ 错误摘要开始 ================"
+          grep -nE "^e: |Unresolved reference|Cannot access|Type mismatch|What went wrong|FAILURE:|Caused by:|> Task .* FAILED" build.log | head -40
+          echo "================ 错误摘要结束 ================"
+          exit $CODE
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: apk
-          path: android/app/build/outputs/apk/release/*.apk
+          name: build-log
+          path: build.log
