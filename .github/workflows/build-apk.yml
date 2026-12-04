@@ -15,11 +15,20 @@ jobs:
           ./gradlew :android:app:assembleRelease --no-daemon --stacktrace > build.log 2>&1
           CODE=$?
           echo "================ 错误摘要开始 ================"
-          grep -nE "^e: |Unresolved reference|Cannot access|Type mismatch|What went wrong|FAILURE:|Caused by:|> Task .* FAILED" build.log | head -40
+          grep -nE "^e: |Unresolved reference|What went wrong|FAILURE:|Caused by:|> Task .* FAILED" build.log | head -40
           echo "================ 错误摘要结束 ================"
           exit $CODE
+      - run: |
+          echo "===== 搜索 apk ====="
+          find android/app/build/outputs -name "*.apk" -ls || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: build-log
           path: build.log
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: apk
+          path: android/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
