@@ -14,7 +14,6 @@ class InitialSetupComponent(
     private val onFinish: () -> Unit
 ) : BaseComponent(ctx) {
     val configurables = listOf(
-            CommonSettings.languageConfig(languageManager, scope),
             CommonSettings.themeConfig(themeManager, scope),
         )
 
