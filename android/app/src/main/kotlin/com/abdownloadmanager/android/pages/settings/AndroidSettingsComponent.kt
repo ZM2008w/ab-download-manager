@@ -47,8 +47,6 @@ class AndroidSettingsComponent(
             ),
             ConfigurableGroup(
                 nestedConfigurable = listOf(
-                    CommonSettings.languageConfig(languageManager, scope),
-//                            DesktopSettings.fontConfig(fontManager, scope),
                     CommonSettings.uiScaleConfig(appSettings),
                 )
             ),
@@ -96,11 +94,6 @@ class AndroidSettingsComponent(
                     CommonSettings.maxDownloadRetryCount(appRepository),
                     CommonSettings.dynamicPartDownloadConfig(appRepository),
                     CommonSettings.minPartSize(appRepository),
-                )
-            ),
-            ConfigurableGroup(
-                nestedConfigurable = listOf(
-                    CommonSettings.blockAddWhenLoading(appSettings),
                 )
             ),
             ConfigurableGroup(

@@ -332,8 +332,6 @@ class HomeComponent(
     val activeQueuesFlow = queueManager.activeQueuesFlow()
         .stateIn(scope, SharingStarted.Eagerly, emptyList())
     val mainMenu = buildMenu {
-        +createOpenBrowserAction(browserPageManager = browserPageManager)
-        separator()
         +createStopAllAction(scope, downloadSystem, {}, activeQueuesFlow)
         separator()
         subMenu(
@@ -362,7 +360,6 @@ class HomeComponent(
             +createDummyExceptionAction()
         }
         separator()
-        +createPerHostSettingsPage(perHostSettingsPageManager = perHostSettingsPageManager)
         +createOpenSettingsAction(settingsPageManager = settingsPageManager)
         separator()
         subMenu(
