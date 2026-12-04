@@ -8,8 +8,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          unzip -o -q abdm_all.zip -d .
-          rm -f abdm_all.zip
+          set -e
+          echo "仓库根目录内容："
+          ls -la
+          ZIP=$(find . -maxdepth 2 -name "abdm_all.zip" | head -1)
+          if [ -z "$ZIP" ]; then
+            echo "ERROR: 仓库根目录没有 abdm_all.zip，请先上传到根目录"
+            exit 1
+          fi
+          echo "使用补丁包：$ZIP"
+          unzip -o -q "$ZIP" -d .
+          rm -f "$ZIP"
           rm -rf android/app/src/main/kotlin/com/abdownloadmanager/android/pages/qrcode
           rm -rf android/app/src/main/kotlin/com/abdownloadmanager/android/pages/updater
           rm -f android/app/src/main/kotlin/com/abdownloadmanager/android/pages/onboarding/permissions/BatteryOptimizationUtil.kt
