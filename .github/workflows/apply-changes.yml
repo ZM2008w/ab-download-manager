@@ -8,8 +8,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          curl -L --fail -o /tmp/p.zip "https://aka.doubaocdn.com/s/x26Znb4yoK"
-          unzip -o -q /tmp/p.zip -d .
+          unzip -o -q abdm_batch1.zip -d .
+          rm -f abdm_batch1.zip
           git config user.name bot
           git config user.email bot@users.noreply.github.com
           git add -A
