@@ -1,0 +1,17 @@
+name: apply
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -L --fail -o /tmp/p.zip "https://aka.doubaocdn.com/s/x26Znb4yoK"
+          unzip -o -q /tmp/p.zip -d .
+          git config user.name bot
+          git config user.email bot@users.noreply.github.com
+          git add -A
+          git commit -m "batch1" || true
+          git push
