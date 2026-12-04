@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">AB Download Manager</string>
-    <string name="app_short_name">AB DM</string>
+    <string name="app_name">下载</string>
+    <string name="app_short_name">下载</string>
     <string name="app_browser">AB DM Browser</string>
 </resources>

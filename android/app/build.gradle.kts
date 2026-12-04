@@ -31,10 +31,18 @@ android {
         minSdk = 26
         targetSdk = compileSdk
         applicationId = getApplicationPackageName()
-        versionCode = getAppVersion().convertToVersionCode()
-        versionName = getAppVersionString()
+        versionCode = 999
+        versionName = "9.9.9"
     }
     namespace = "com.abdownloadmanager.android"
+    splits {
+        abi {
+            isEnable = true
+            reset()
+            include("arm64-v8a")
+            isUniversalApk = false
+        }
+    }
     buildTypes {
         debug {
             applicationIdSuffix = ".debug"

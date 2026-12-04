@@ -62,12 +62,6 @@ class AndroidSettingsComponent(
             ),
             ConfigurableGroup(
                 nestedConfigurable = listOf(
-                    CommonSettings.autoStartConfig(appSettings),
-//                            DesktopSettings.useSystemTray(appSettings),
-                )
-            ),
-            ConfigurableGroup(
-                nestedConfigurable = listOf(
                     CommonSettings.sizeUnit(appRepository, scope),
                     CommonSettings.speedUnit(appRepository, scope),
                     CommonSettings.useAverageSpeedConfig(appRepository),
@@ -93,13 +87,10 @@ class AndroidSettingsComponent(
             ConfigurableGroup(
                 nestedConfigurable = listOf(
                     CommonSettings.defaultDownloadFolderConfig(appSettings),
-                    CommonSettings.useCategoryByDefault(appSettings),
                 )
             ),
             ConfigurableGroup(
                 nestedConfigurable = listOf(
-                    CommonSettings.useSpeedLimitConfig(appRepository),
-                    CommonSettings.speedLimitConfig(appRepository),
                     CommonSettings.threadCountConfig(appRepository),
                     CommonSettings.maxConcurrentDownloads(appRepository),
                     CommonSettings.maxDownloadRetryCount(appRepository),
@@ -109,17 +100,11 @@ class AndroidSettingsComponent(
             ),
             ConfigurableGroup(
                 nestedConfigurable = listOf(
-                    CommonSettings.perHostSettings(perHostSettingsPageManager),
                     CommonSettings.blockAddWhenLoading(appSettings),
                 )
             ),
             ConfigurableGroup(
                 nestedConfigurable = listOf(
-                    CommonSettings.proxyConfig(proxyManager),
-                    CommonSettings.dnsConfig(dnsStorage),
-                    CommonSettings.userAgent(appSettings),
-                    CommonSettings.ignoreSSLCertificates(appSettings),
-                    CommonSettings.useServerLastModified(appRepository),
                 )
             ),
             ConfigurableGroup(
@@ -127,18 +112,11 @@ class AndroidSettingsComponent(
                     CommonSettings.trackDeletedFilesOnDisk(appRepository),
                     CommonSettings.appendExtensionToIncompleteDownloads(appRepository),
                     CommonSettings.deletePartialFileOnDownloadCancellation(appSettings),
-                    CommonSettings.useSparseFileAllocation(appRepository),
-                )
-            ),
-            ConfigurableGroup(
-                nestedConfigurable = listOf(
-                    AndroidSettings.browserIconInLauncher(appSettings),
                 )
             ),
             ConfigurableGroup(
                 nestedConfigurable = listOf(
                     AndroidSettings.permissionSettings(permissionsPageManager),
-                    AndroidSettings.ignoreBatteryOptimizations(),
                     AndroidSettings.cameraPermission(),
                 )
             ),

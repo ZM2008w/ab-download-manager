@@ -396,12 +396,6 @@ class HomeComponent(
         +createDownloadFromClipboardAction(addDownloadDialogManager = addDownloadDialogManager)
         +createNewDownloadAction(enterNewURLDialogManager = enterNewURLDialogManager)
         +createOpenBatchDownloadAction(batchDownloadPageManager = batchDownloadPageManager)
-        item(
-            title = Res.string.scan_qr_code.asStringSource(),
-            icon = MyIcons.qrCode,
-        ) {
-            sendEffect(Effects.ScanQRCode)
-        }
     }
 
     val isOverlayVisible = currentActivePopup.mapStateFlow {
