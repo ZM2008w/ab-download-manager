@@ -21,11 +21,23 @@ jobs:
       - run: |
           echo "===== 搜索 apk ====="
           find android/app/build/outputs -name "*.apk" -ls || true
+          echo "===== apk 实际大小 ====="
+          for f in android/app/build/outputs/apk/release/*.apk; do [ -f "$f" ] && du -h "$f"; done
+          echo "===== mapping 文件（混淆对照表）====="
+          find android/app/build/outputs -name "mapping.txt" -ls || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: build-log
           path: build.log
+      # 混淆后的对照表：万一 App 崩了，用它才能把 a.b.c 还原成真实类名方法名。
+      # 只存在 GitHub 上，不占手机空间。
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: mapping
+          path: android/app/build/outputs/mapping/release/mapping.txt
+          if-no-files-found: warn
       - uses: actions/upload-artifact@v4
         if: success()
         with:
