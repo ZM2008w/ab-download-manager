@@ -74,3 +74,11 @@
 -dontwarn org.slf4j.**
 -dontwarn javax.annotation.**
 -dontwarn kotlinx.parcelize.**
+
+# ---- Immutables 注解（m3u8/HLS 解析库用）----
+# io.lindstrom.m3u8 的模型类由 Immutables 注解处理器在编译期生成，
+# 生成结果里仍带着 @Value.Default / @Value.Immutable 这些注解引用，
+# 但注解包本身是 compileOnly，运行时根本不存在。
+# 不静默的话 R8 会当成"缺类"直接中止构建（就是这次失败的原因）。
+# 只影响缺类检查，不影响任何运行时行为。
+-dontwarn org.immutables.**
