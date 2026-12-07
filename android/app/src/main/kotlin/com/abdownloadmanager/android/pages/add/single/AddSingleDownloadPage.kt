@@ -1,5 +1,6 @@
 package com.abdownloadmanager.android.pages.add.single
 
+import android.content.Context
 
 import androidx.compose.animation.*
 import androidx.compose.foundation.background
@@ -11,6 +12,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -41,11 +46,31 @@ import ir.amirab.downloader.utils.OnDuplicateStrategy
 import ir.amirab.util.compose.asStringSource
 import ir.amirab.util.compose.resources.myStringResource
 
+private const val DUPLICATE_STRATEGY_PREFS = "ab_download_duplicate_strategy"
+private const val DUPLICATE_STRATEGY_KEY = "always_strategy"
+
 @Composable
 fun ResponsiveDialogScope.AddSingleDownloadPage(
     component: AndroidAddSingleDownloadComponent,
     onDismiss: () -> Unit,
 ) {
+    val appContext = LocalContext.current
+    val alwaysStrategyPrefs = remember {
+        appContext.getSharedPreferences(DUPLICATE_STRATEGY_PREFS, Context.MODE_PRIVATE)
+    }
+    val duplicateCheckResult by component.canAddResult.collectAsState()
+    val currentDuplicateStrategy by component.onDuplicateStrategy.collectAsState()
+    LaunchedEffect(duplicateCheckResult, currentDuplicateStrategy) {
+        if (duplicateCheckResult is CanAddResult.DownloadAlreadyExists && currentDuplicateStrategy == null) {
+            when (alwaysStrategyPrefs.getString(DUPLICATE_STRATEGY_KEY, null)) {
+                OnDuplicateStrategy.AddNumbered.name ->
+                    component.setOnDuplicateStrategy(OnDuplicateStrategy.AddNumbered)
+
+                OnDuplicateStrategy.OverrideDownload.name ->
+                    component.setOnDuplicateStrategy(OnDuplicateStrategy.OverrideDownload)
+            }
+        }
+    }
     SheetUI(
         header = {
             SheetHeader(
@@ -208,6 +233,22 @@ private fun ShowSolutionsOnDuplicateDownload(
         }
     }
     val onDuplicateStrategy by component.onDuplicateStrategy.collectAsState()
+    val dialogContext = LocalContext.current
+    val strategyPrefs = remember {
+        dialogContext.getSharedPreferences(DUPLICATE_STRATEGY_PREFS, Context.MODE_PRIVATE)
+    }
+    var alwaysUseStrategy by remember {
+        mutableStateOf(strategyPrefs.getString(DUPLICATE_STRATEGY_KEY, null) != null)
+    }
+    val chooseStrategy: (OnDuplicateStrategy) -> Unit = { strategy ->
+        component.setOnDuplicateStrategy(strategy)
+        if (alwaysUseStrategy) {
+            strategyPrefs.edit().putString(DUPLICATE_STRATEGY_KEY, strategy.name).apply()
+        } else {
+            strategyPrefs.edit().remove(DUPLICATE_STRATEGY_KEY).apply()
+        }
+        onRequestClose()
+    }
     ResponsiveDialog(
         onDismiss = state::hide,
         state = state,
@@ -238,16 +279,14 @@ private fun ShowSolutionsOnDuplicateDownload(
                             title = myStringResource(Res.string.download_strategy_add_a_numbered_file),
                             description = myStringResource(Res.string.download_strategy_add_a_numbered_file_description),
                         ) {
-                            component.setOnDuplicateStrategy(OnDuplicateStrategy.AddNumbered)
-                            onRequestClose()
+                            chooseStrategy(OnDuplicateStrategy.AddNumbered)
                         }
                         OnDuplicateStrategySolutionItem(
                             isSelected = onDuplicateStrategy == OnDuplicateStrategy.OverrideDownload,
                             title = myStringResource(Res.string.download_strategy_override_existing_file),
                             description = myStringResource(Res.string.download_strategy_override_existing_file_description),
                         ) {
-                            component.setOnDuplicateStrategy(OnDuplicateStrategy.OverrideDownload)
-                            onRequestClose()
+                            chooseStrategy(OnDuplicateStrategy.OverrideDownload)
                         }
                         OnDuplicateStrategySolutionItem(
                             isSelected = null,
@@ -264,6 +303,43 @@ private fun ShowSolutionsOnDuplicateDownload(
                         ) {
                             component.openDownloadFileForCurrentLink()
                             onRequestClose()
+                        }
+                    }
+                    Spacer(Modifier.height(4.dp))
+                    Divider()
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable {
+                                alwaysUseStrategy = !alwaysUseStrategy
+                                if (!alwaysUseStrategy) {
+                                    strategyPrefs.edit().remove(DUPLICATE_STRATEGY_KEY).apply()
+                                }
+                            }
+                            .padding(8.dp),
+                    ) {
+                        CheckBox(
+                            value = alwaysUseStrategy,
+                            onValueChange = { checked ->
+                                alwaysUseStrategy = checked
+                                if (!checked) {
+                                    strategyPrefs.edit().remove(DUPLICATE_STRATEGY_KEY).apply()
+                                }
+                            },
+                            size = 14.dp,
+                        )
+                        Spacer(Modifier.width(8.dp))
+                        Column {
+                            Text(
+                                "始终使用此选择",
+                                fontSize = myTextSizes.base,
+                                fontWeight = FontWeight.Bold,
+                            )
+                            Spacer(Modifier.height(4.dp))
+                            WithContentAlpha(0.75f) {
+                                Text("下次遇到重复链接时直接使用该方案，不再询问")
+                            }
                         }
                     }
                 }

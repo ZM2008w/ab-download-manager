@@ -88,4 +88,6 @@ class AppSettingsStorage(
     override val blockAddWhenLoading = from(AppSettingsModel.blockAddWhenLoading)
 
     val browserIconInLauncher = from(AppSettingsModel.browserIconInLauncher)
+
+    val hideLauncherIcon = from(AppSettingsModel.hideLauncherIcon)
 }

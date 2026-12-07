@@ -338,6 +338,15 @@ private fun CreditsSection(
                 onRequestShowTranslators()
             }
         )
+        AboutPageListItemButton(
+            itemModifier,
+            icon = MyIcons.hearth,
+            title = Res.string.donate.asStringSource(),
+            description = "支持后续开发".asStringSource(),
+            onClick = {
+                URLOpener.openUrl(SharedConstants.donateLink)
+            }
+        )
     }
 }
 

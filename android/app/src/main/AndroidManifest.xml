@@ -26,13 +26,26 @@
             android:requestLegacyExternalStorage="true"
             android:label="@string/app_short_name"
     >
-        <!--        主界面不再作为桌面入口：桌面不显示图标。
-                仍然 exported，供通知、系统设置、浏览器唤起后跳转使用。-->
         <activity
                 android:name=".ui.MainActivity"
                 android:exported="true"
                 android:launchMode="singleInstance"
                 android:windowSoftInputMode="adjustResize"/>
+
+        <!--        桌面图标入口：隐藏图标即禁用这个 alias，不碰 MainActivity 本身-->
+        <activity-alias
+                android:name="com.abdownloadmanager.android.HomeIconAlias"
+                android:enabled="true"
+                android:exported="true"
+                android:icon="@mipmap/ic_launcher"
+                android:roundIcon="@mipmap/ic_launcher_round"
+                android:label="@string/app_short_name"
+                android:targetActivity=".ui.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
         <activity
                 android:name=".pages.singledownload.SingleDownloadPageActivity"
                 android:exported="true"

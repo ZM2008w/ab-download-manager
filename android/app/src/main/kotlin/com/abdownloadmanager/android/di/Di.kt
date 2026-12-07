@@ -470,6 +470,7 @@ fun getAppModule(context: ABDMApp) = module {
     }
     single {
         AppRepository(
+            context,
             get(),
             get(),
             get(),

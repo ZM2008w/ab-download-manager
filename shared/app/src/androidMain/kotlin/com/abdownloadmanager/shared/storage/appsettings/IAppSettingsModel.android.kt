@@ -56,6 +56,7 @@ data class AppSettingsModel(
     override val userAgent: String,
     override val blockAddWhenLoading: Boolean,
     val browserIconInLauncher: Boolean,
+    val hideLauncherIcon: Boolean,
 ) : IAppSettingsModel {
     companion object {
     }
@@ -67,6 +68,8 @@ private val AndroidSettingsSchema = S.typeSafeObject(
 
         prop(AppSettingsModel::browserIconInLauncher) bind S.boolean()
             .catch(PlatformDefaultSettings::browserIconInLauncher)
+        prop(AppSettingsModel::hideLauncherIcon) bind S.boolean()
+            .catch(PlatformDefaultSettings::hideLauncherIcon)
     },
     factory = {
         PlatformAppSettingsModel(
@@ -111,6 +114,7 @@ private val AndroidSettingsSchema = S.typeSafeObject(
             blockAddWhenLoading = it[AppSettingsModel::blockAddWhenLoading],
 
             browserIconInLauncher = it[AppSettingsModel::browserIconInLauncher],
+            hideLauncherIcon = it[AppSettingsModel::hideLauncherIcon],
         )
     }
 ).asSettingsSchema()

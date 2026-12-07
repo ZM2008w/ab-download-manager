@@ -126,21 +126,14 @@ class AndroidSettingsComponent(
             ),
             ConfigurableGroup(
                 nestedConfigurable = listOf(
+                    AndroidSettings.hideLauncherIcon(appSettings),
+                )
+            ),
+            ConfigurableGroup(
+                nestedConfigurable = listOf(
                     helpRow(
                         title = Res.string.about.asStringSource(),
                         onClick = { aboutPageManager.openAboutPage() },
-                    ),
-                    helpRow(
-                        title = Res.string.view_the_open_source_licenses.asStringSource(),
-                        onClick = { openSourceLibrariesPageManager.openOpenSourceLibrariesPage() },
-                    ),
-                    helpRow(
-                        title = Res.string.meet_the_translators.asStringSource(),
-                        onClick = { translatorsPageManager.openTranslatorsPage() },
-                    ),
-                    helpRow(
-                        title = Res.string.donate.asStringSource(),
-                        onClick = { URLOpener.openUrl(SharedConstants.donateLink) },
                     ),
                 )
             ),

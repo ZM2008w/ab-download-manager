@@ -7,5 +7,11 @@ actual object PlatformDefaultSettings : DefaultAppSettings() {
 
     override val language: String? get() = "zh_CN"
 
+    override val trackDeletedFilesOnDisk: Boolean get() = true
+
+    override val deletePartialFileOnDownloadCancellation: Boolean get() = true
+
     val browserIconInLauncher: Boolean get() = false
+
+    val hideLauncherIcon: Boolean get() = false
 }

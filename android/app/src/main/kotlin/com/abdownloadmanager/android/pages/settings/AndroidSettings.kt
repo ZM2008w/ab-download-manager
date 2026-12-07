@@ -26,6 +26,19 @@ object AndroidSettings {
         )
     }
 
+    fun hideLauncherIcon(
+        appSettingsStorage: AppSettingsStorage
+    ): BooleanConfigurable {
+        return BooleanConfigurable(
+            title = Res.string.settings_hide_launcher_icon.asStringSource(),
+            description = Res.string.settings_hide_launcher_icon_description.asStringSource(),
+            backedBy = appSettingsStorage.hideLauncherIcon,
+            describe = {
+                it.asToggledStringSource()
+            }
+        )
+    }
+
     fun browserIconInLauncher(
         appSettingsStorage: AppSettingsStorage
     ): BooleanConfigurable {
